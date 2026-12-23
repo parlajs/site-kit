@@ -26,6 +26,12 @@ describe('card.css', () => {
 });
 
 describe('starlight.css', () => {
+  it('keeps Safari from darkening the light theme', () => {
+    expect(read('starlight.css')).toMatch(
+      /:root\[data-theme='light'\] \{[^}]*color-scheme: light only;/,
+    );
+  });
+
   const starlight = sets(read('starlight.css'));
   // A fallback covers the first; each site marks its own section.
   const optional = new Set(['--feature-card-min', '--site-links-mark']);

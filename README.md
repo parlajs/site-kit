@@ -11,6 +11,7 @@ depends on it as `github:parlajs/site-kit`.
 | `src/site-links.css`    | The header's links to each site                         |
 | `src/starlight.css`     | Starlight's theme, with both of the above; `customCss`  |
 | `src/FeatureCard.astro` | A Starlight card: icon, title and text                  |
+| `src/sites.js`          | Each site's address, deployed or in dev, for its links  |
 | `src/baseLinks.ts`      | rehype plugin: prefixes a site's `base` to its links    |
 | `src/logo/`             | The logo's words, their letters, and the header's brand |
 | `src/icons/`            | Framework icons (Simple Icons, CC0)                     |

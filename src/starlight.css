@@ -40,6 +40,9 @@
 }
 
 :root[data-theme='light'] {
+  /* `only`: Safari's Adaptive Dark Mode recolours a page that is just `light`. */
+  color-scheme: light only;
+
   --sl-color-white: #000;
   --sl-color-gray-1: oklch(20% 0 0);
   --sl-color-gray-2: oklch(29% 0 0);
