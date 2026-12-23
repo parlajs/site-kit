@@ -1,0 +1,39 @@
+---
+import { headerLinks } from './sites.js';
+import type { Section, Site } from './sites.js';
+
+interface Props {
+  readonly site: Site;
+  /** The one to mark; none on a home page. */
+  readonly section?: Section | undefined;
+}
+
+// oxlint-disable-next-line no-undef -- Astro's own global
+const { props, url } = Astro;
+const { sections, languages, repo } = headerLinks({
+  ...props,
+  own: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`,
+  dev: import.meta.env.DEV,
+  hostname: url.hostname,
+});
+---
+
+<nav class="site-links" aria-label="Parla">
+  {
+    sections.map(({ label, href, current }) => (
+      <a href={href} aria-current={current ? 'true' : undefined} data-label={label}>
+        {label}
+      </a>
+    ))
+  }
+  <span class="site-switch" role="group" aria-label="Programming language">
+    {
+      languages.map(({ label, href, current }) => (
+        <a href={href} aria-current={current ? 'true' : undefined} data-label={label}>
+          {label}
+        </a>
+      ))
+    }
+  </span>
+  <a class="site-github" href={repo} aria-label="GitHub"></a>
+</nav>

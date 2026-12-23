@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { baseLinks } from '../src/baseLinks.ts';
+import { baseLinks, localLinks } from '../src/links.ts';
 
 interface Link {
   readonly type: string;
@@ -22,6 +22,12 @@ const component = (href: string): Component => ({
   type: 'mdxJsxFlowElement',
   attributes: [{ type: 'mdxJsxAttribute', name: 'href', value: href }],
 });
+
+const rewritten = (href: string, dev: boolean): unknown => {
+  const anchor = link(href);
+  localLinks({ dev })({ type: 'root', children: [anchor] });
+  return anchor.properties.href;
+};
 
 describe(baseLinks, () => {
   it('adds the base to a local link and a component href, at any depth', () => {
@@ -45,4 +51,19 @@ describe(baseLinks, () => {
       expect(card.attributes[0]?.value).toBe(href);
     },
   );
+});
+
+describe(localLinks, () => {
+  const page = 'https://parlajs.github.io/parla/core/loading/#top';
+
+  it("opens another site's page on its local server, in dev alone", () => {
+    expect(rewritten(page, true)).toBe('http://localhost:4321/parla/core/loading/#top');
+    expect(rewritten(page, false)).toBe(page);
+  });
+
+  it('leaves the rest of the web', () => {
+    expect(rewritten('https://parlajs.github.io/other/', true)).toBe(
+      'https://parlajs.github.io/other/',
+    );
+  });
 });

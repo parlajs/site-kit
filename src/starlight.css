@@ -86,7 +86,22 @@ h1#_top {
   margin: 0;
 }
 
-/* The sidebar has the site's links on narrow screens. */
+/* The header's links have GitHub's; without them, Starlight's own shows. */
+.right-group:has(.site-links) > .social-icons {
+  display: none;
+}
+
+/* Beside a sidebar they fit from here; below it, the sidebar has them. */
+@media (width < 65rem) {
+  :root[data-has-sidebar] .site-links {
+    display: none;
+  }
+
+  :root[data-has-sidebar] .right-group > .social-icons {
+    display: flex;
+  }
+}
+
 @media (width < 50rem) {
   .site-links {
     display: none;

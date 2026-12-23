@@ -1,7 +1,11 @@
 /* The header's links to each site; a site sets --site-links-ink, --site-links-mark and --site-links-rule. */
-.site-links {
+.site-links,
+.site-switch {
   display: flex;
   align-items: center;
+}
+
+.site-links {
   gap: 0.25rem;
 }
 
@@ -25,8 +29,8 @@
   white-space: nowrap;
 }
 
-/* A hidden bold label sizes each link, so marking the section moves none of them. */
-.site-links a::after {
+/* A hidden bold label sizes each link, so marking one moves none of them. */
+.site-links a[data-label]::after {
   content: attr(data-label) / '';
   height: 0;
   overflow: hidden;
@@ -40,6 +44,39 @@
 
 .site-links [aria-current] {
   font-weight: 650;
+}
+
+.site-links > [aria-current] {
   text-decoration: underline 2px var(--site-links-mark);
   text-underline-offset: 0.45em;
+}
+
+.site-switch {
+  gap: 2px;
+  margin-inline: 0.5rem 0.25rem;
+  padding: 2px;
+  border: 1px solid var(--site-links-rule);
+  border-radius: 0.5rem;
+}
+
+.site-links .site-switch a {
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.3125rem;
+  font-size: 0.8125rem;
+}
+
+.site-links .site-switch [aria-current] {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.site-links .site-github {
+  padding: 0.5rem;
+}
+
+.site-github::before {
+  content: '';
+  width: 1.125rem;
+  height: 1.125rem;
+  background: currentColor;
+  mask: url('./icons/github.svg') center / contain no-repeat;
 }

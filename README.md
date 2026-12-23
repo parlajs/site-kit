@@ -1,19 +1,23 @@
 # @parlajs/site-kit
 
 Styles, components and assets shared by Parla's sites: [parla](https://github.com/parlajs/parla),
-[parla-blood](https://github.com/parlajs/parla-blood) and
-[parla-showcase](https://github.com/parlajs/parla-showcase). Not published to npm: a site
+[parla-blood](https://github.com/parlajs/parla-blood),
+[parla-showcase](https://github.com/parlajs/parla-showcase) and
+[blog](https://github.com/parlajs/blog). Not published to npm: a site
 depends on it as `github:parlajs/site-kit`.
 
-| Path                    |                                                         |
-| ----------------------- | ------------------------------------------------------- |
-| `src/card.css`          | The logo's bubble as a card: `.feature-card(s)`         |
-| `src/site-links.css`    | The header's links to each site                         |
-| `src/starlight.css`     | Starlight's theme, with both of the above; `customCss`  |
-| `src/FeatureCard.astro` | A Starlight card: icon, title and text                  |
-| `src/sites.js`          | Each site's address, deployed or in dev, for its links  |
-| `src/baseLinks.ts`      | rehype plugin: prefixes a site's `base` to its links    |
-| `src/logo/`             | The logo's words, their letters, and the header's brand |
-| `src/icons/`            | Framework icons (Simple Icons, CC0)                     |
+| Path                    |                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------- |
+| `src/card.css`          | The logo's bubble as a card: `.feature-card(s)`                                       |
+| `src/site-links.css`    | The header's links to each site, as `.site-links`                                     |
+| `src/SiteLinks.astro`   | The same as a component, for Starlight                                                |
+| `src/starlight.css`     | Starlight's theme, with both of the above; `customCss`                                |
+| `src/FeatureCard.astro` | A Starlight card: icon, title and text                                                |
+| `src/sites.js`          | Each site's address, deployed or in dev, and the header's links                       |
+| `src/links.ts`          | rehype plugins: `baseLinks` adds a site's base, `localLinks` opens local sites in dev |
+| `src/expressiveCode.ts` | Starlight's code blocks                                                               |
+| `src/grammar/`          | Blood's TextMate grammar, from its repository (MIT)                                   |
+| `src/logo/`             | The logo's words, their letters, and the header's brand                               |
+| `src/icons/`            | Framework icons (Simple Icons, CC0), and Starlight's GitHub one (MIT)                 |
 
 A stylesheet reads its colours from custom properties the site sets, named at its top.
