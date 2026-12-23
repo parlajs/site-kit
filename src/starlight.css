@@ -1,0 +1,105 @@
+@import '@fontsource-variable/geist';
+@import './card.css';
+@import './site-links.css';
+
+/* A neutral palette with a black-or-white accent; a site sets --site-links-mark. */
+:root {
+  --sl-font: 'Geist Variable';
+  --sl-text-h1: 2.25rem;
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: 1.25rem;
+  --sl-line-height: 1.625;
+
+  --sl-color-white: #fff;
+  --sl-color-gray-1: oklch(95.5% 0 0);
+  --sl-color-gray-2: oklch(93.3% 0 0);
+  --sl-color-gray-3: oklch(72% 0 0);
+  --sl-color-gray-4: oklch(54.9% 0 0);
+  --sl-color-gray-5: oklch(29% 0 0);
+  --sl-color-gray-6: oklch(22.3% 0 0);
+  --sl-color-black: oklch(19.5% 0 0);
+  --sl-color-gray-7: oklch(22.3% 0 0);
+
+  --sl-color-accent-low: oklch(26% 0 0);
+  --sl-color-accent: #fff;
+  --sl-color-accent-high: #fff;
+
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+
+  --parla-accent: light-dark(#2563eb, #60a5fa);
+
+  --card-line: var(--sl-color-gray-5);
+  --card-accent: var(--parla-accent);
+  --card-page: var(--sl-color-bg);
+  --card-ink: var(--sl-color-gray-2);
+  --card-title: var(--sl-color-white);
+
+  --site-links-ink: var(--sl-color-white);
+  --site-links-rule: var(--sl-color-gray-5);
+}
+
+:root[data-theme='light'] {
+  --sl-color-white: #000;
+  --sl-color-gray-1: oklch(20% 0 0);
+  --sl-color-gray-2: oklch(29% 0 0);
+  --sl-color-gray-3: oklch(50% 0 0);
+  --sl-color-gray-4: oklch(72% 0 0);
+  --sl-color-gray-5: oklch(86.3% 0 0);
+  --sl-color-gray-6: oklch(93.3% 0 0);
+  --sl-color-gray-7: oklch(95.5% 0 0);
+  --sl-color-black: oklch(98.5% 0 0);
+
+  --sl-color-accent-low: oklch(93.3% 0 0);
+  --sl-color-accent: #000;
+  --sl-color-accent-high: #000;
+}
+
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+  background-color: oklch(64% 0 0 / 12%);
+  color: var(--sl-color-white);
+  font-weight: 450;
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4),
+h1#_top {
+  font-weight: 500;
+}
+
+/* The accent is black or white, so links take the home's blue to stand out from text. */
+.sl-markdown-content a:not(:where(.not-content *, .feature-card, .feature-card *)) {
+  color: var(--parla-accent);
+  text-decoration-color: color-mix(in oklab, var(--parla-accent) 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.sl-markdown-content a:not(:where(.not-content *, .feature-card, .feature-card *)):hover {
+  text-decoration-color: currentColor;
+}
+
+/* Starlight spaces the content's elements apart, cards' included. */
+.sl-markdown-content :is(.feature-cards > li, .feature-card, .feature-card *) {
+  margin: 0;
+}
+
+/* The sidebar has the site's links on narrow screens. */
+@media (width < 50rem) {
+  .site-links {
+    display: none;
+  }
+}
+
+/* Links that leave the site: Starlight's own `external` icon. */
+.sidebar-content .top-level a[href^='http']::after {
+  content: '';
+  display: inline-block;
+  width: 0.875em;
+  height: 0.875em;
+  margin-inline-start: 0.375em;
+  vertical-align: -0.0625em;
+  opacity: 0.6;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.33 10.18a1 1 0 0 1-.77 0 1 1 0 0 1-.62-.93l.01-1.83-8.2 8.2a1 1 0 0 1-1.41-1.42l8.2-8.2H14.7a1 1 0 0 1 0-2h4.25a1 1 0 0 1 1 1v4.25a1 1 0 0 1-.62.93Z'/%3E%3Cpath d='M11 4a1 1 0 1 1 0 2H7a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4a1 1 0 1 1 2 0v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
