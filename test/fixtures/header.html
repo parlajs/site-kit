@@ -90,6 +90,20 @@
           }
         }
       }
+      /* The docs' menu: Starlight's MobileMenuFooter. */
+      @layer starlight.core {
+        .mobile-preferences {
+          display: flex;
+          justify-content: space-between;
+          column-gap: 1rem;
+          padding: 0.5rem 0;
+        }
+        .mobile-preferences .social-icons {
+          display: flex;
+          margin-inline-end: auto;
+          padding-block: 1rem;
+        }
+      }
       /* As wide as Starlight's search button. */
       site-search {
         display: block;
@@ -119,23 +133,23 @@
             <a href="/" data-label="Showcase">Showcase</a>
             <a href="/" data-label="Blog">Blog</a>
           </nav>
-          <div class="site-language" style="--site-language: --site-language-test">
-            <button
-              type="button"
-              popovertarget="site-language-test"
-              aria-label="Programming language: TypeScript"
-              data-language="typescript">
-              <span>TypeScript</span>
-            </button>
-            <ul id="site-language-test" popover>
-              <li><a href="/" aria-current="true" data-language="typescript">TypeScript</a></li>
-              <li><a href="/" data-language="blood">Blood</a></li>
-            </ul>
-          </div>
+          <span class="site-language" role="group" aria-label="Programming language">
+            <a href="/" aria-current="true" data-language="typescript" title="TypeScript"
+              >TypeScript</a
+            >
+            <a href="/" data-language="blood" title="Blood">Blood</a>
+          </span>
           <a class="site-github" href="/" aria-label="GitHub"></a>
           <starlight-theme-select><select></select></starlight-theme-select>
         </div>
       </div>
     </header>
+    <div class="mobile-preferences">
+      <div class="social-icons"><a href="/">GitHub</a></div>
+      <span class="site-language" role="group" aria-label="Programming language">
+        <a href="/" aria-current="true" data-language="typescript" title="TypeScript">TypeScript</a>
+        <a href="/" data-language="blood" title="Blood">Blood</a>
+      </span>
+    </div>
   </body>
 </html>

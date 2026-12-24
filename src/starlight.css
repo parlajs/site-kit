@@ -37,8 +37,6 @@
 
   --site-links-ink: var(--sl-color-white);
   --site-links-rule: var(--sl-color-gray-5);
-  --site-links-muted: var(--sl-color-gray-2);
-  --site-links-menu: var(--sl-color-bg-nav);
 }
 
 :root[data-theme='light'] {
