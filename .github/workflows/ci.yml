@@ -38,6 +38,10 @@ jobs:
       - name: Install Dependencies
         uses: marcalexiei/github-actions/setup-node-and-pnpm@202034e58f261f22076013cc79dac8aa57546b57 # v5.0.0
 
+      # No `--with-deps`: the runner has Chromium's libraries, and apt can stall on fonts.
+      - name: Install Playwright browser
+        run: pnpm exec playwright install chromium
+
       - name: Format, lint, typecheck and test
         run: pnpm run validate
 
