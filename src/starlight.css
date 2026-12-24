@@ -102,9 +102,31 @@ h1#_top {
   }
 }
 
+/* Without a sidebar there is no menu, so the header keeps its sections, before the search. */
 @media (width < 50rem) {
-  .site-links {
+  :root:not([data-has-sidebar]) .right-group:has(.site-links) {
+    display: flex;
+    margin-inline-start: auto;
+  }
+
+  :root:not([data-has-sidebar]) :is(.title-wrapper, .right-group) {
+    order: -1;
+  }
+
+  .right-group > :not(.site-links),
+  .site-links :is(.site-switch, .site-github),
+  .site-links::after {
     display: none;
+  }
+
+  /* Beside the logo and the search at 360px. */
+  .site-links {
+    gap: 0;
+  }
+
+  .site-links a {
+    padding-inline: 0.375rem;
+    font-size: 0.875rem;
   }
 }
 

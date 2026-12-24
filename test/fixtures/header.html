@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <script>
+      if (location.search.includes('sidebar')) document.documentElement.dataset.hasSidebar = '';
+    </script>
+    <!-- Starlight 0.43's own rules that the kit's header rules work against. -->
+    <style>
+      @layer starlight.core {
+        :root {
+          --sl-nav-height: 3.5rem;
+          --sl-nav-pad-x: 1rem;
+          --sl-nav-pad-y: 0.75rem;
+          --sl-nav-gap: 1rem;
+          --sl-menu-button-size: 2rem;
+        }
+        @media (min-width: 50rem) {
+          :root {
+            --sl-nav-height: 4rem;
+            --sl-nav-pad-x: 1.5rem;
+          }
+        }
+        * {
+          box-sizing: border-box;
+        }
+        body {
+          margin: 0;
+        }
+        header.header {
+          height: var(--sl-nav-height);
+          padding: var(--sl-nav-pad-y) var(--sl-nav-pad-x);
+        }
+        [data-has-sidebar] header.header {
+          padding-inline-end: calc(
+            var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size)
+          );
+        }
+        @media (min-width: 50rem) {
+          [data-has-sidebar] header.header {
+            padding-inline-end: var(--sl-nav-pad-x);
+          }
+        }
+        div.header {
+          display: flex;
+          gap: var(--sl-nav-gap);
+          justify-content: space-between;
+          align-items: center;
+          height: 100%;
+        }
+        .title-wrapper {
+          overflow: clip;
+          min-width: 0;
+        }
+        .right-group,
+        .social-icons {
+          gap: 1rem;
+          align-items: center;
+        }
+      }
+      @layer starlight.utils {
+        .sl-hidden {
+          display: none;
+        }
+        .sl-flex {
+          display: flex;
+        }
+        @media (min-width: 50rem) {
+          .md\:sl-flex {
+            display: flex;
+          }
+        }
+      }
+      /* As wide as Parla's logo and Starlight's search button. */
+      .site-title {
+        display: block;
+        width: 92px;
+        height: 32px;
+      }
+      site-search {
+        display: block;
+        width: 2rem;
+        height: 2.5rem;
+      }
+    </style>
+    <link rel="stylesheet" href="/src/starlight.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header">
+        <div class="title-wrapper sl-flex"><a class="site-title" href="/">Parla</a></div>
+        <div class="sl-flex"><site-search></site-search></div>
+        <div class="sl-hidden md:sl-flex right-group">
+          <div class="sl-flex social-icons"><a href="/">GitHub</a></div>
+          <nav class="site-links" aria-label="Parla">
+            <a href="/" aria-current="true" data-label="Docs">Docs</a>
+            <a href="/" data-label="Showcase">Showcase</a>
+            <a href="/" data-label="Blog">Blog</a>
+            <span class="site-switch" role="group" aria-label="Programming language">
+              <a href="/" aria-current="true" data-label="TypeScript">TypeScript</a>
+              <a href="/" data-label="Blood">Blood</a>
+            </span>
+            <a class="site-github" href="/" aria-label="GitHub"></a>
+          </nav>
+          <starlight-theme-select><select></select></starlight-theme-select>
+        </div>
+      </div>
+    </header>
+  </body>
+</html>
