@@ -1,0 +1,24 @@
+---
+import './home.css';
+
+interface Props {
+  /** The button's, for the site's easter egg. */
+  readonly class: string;
+}
+
+// oxlint-disable-next-line no-undef -- Astro's own global
+const { class: name } = Astro.props;
+---
+
+<div class="home-brand">
+  <button type="button" class={name}><slot /></button>
+</div>
+
+<script>
+  import { watchBrand } from './logo/brand.ts';
+
+  const brand = document.querySelector('.home-brand');
+  if (brand) {
+    watchBrand(brand);
+  }
+</script>
