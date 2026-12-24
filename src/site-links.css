@@ -84,6 +84,7 @@
 
 .site-language button:hover {
   color: var(--site-links-ink);
+  background: none;
 }
 
 .site-language button::after {
