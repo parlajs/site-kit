@@ -44,3 +44,30 @@ describe('starlight.css', () => {
     expect(needed.filter((used) => !starlight.has(used))).toStrictEqual([]);
   });
 });
+
+describe('home.css', () => {
+  const home = read('home.css');
+
+  it('reads no colour that neither the theme nor a site sets', () => {
+    const known = new Set([
+      ...sets(home),
+      ...sets(read('starlight.css')),
+      // Starlight's own, the cycle Speaks.astro sets, and the drop's colour, a site's
+      '--sl-text-lg',
+      '--cycle',
+      '--speaks-drop',
+    ]);
+    expect([...uses(home)].filter((used) => !known.has(used))).toStrictEqual([]);
+  });
+
+  it('leaves to the site only the keyframes that count its letters', () => {
+    const played = names(home, /animation: (?<name>[\w-]+)/g);
+    const defined = names(home, /@keyframes (?<name>[\w-]+)/g);
+    // `home-say` counts the words, so Speaks.astro writes it.
+    expect([...played].filter((name) => !defined.has(name)).toSorted()).toStrictEqual([
+      'home-say',
+      'home-tail',
+      'home-typing',
+    ]);
+  });
+});
