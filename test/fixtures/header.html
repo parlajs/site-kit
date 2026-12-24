@@ -97,12 +97,21 @@
             <a href="/" aria-current="true" data-label="Docs">Docs</a>
             <a href="/" data-label="Showcase">Showcase</a>
             <a href="/" data-label="Blog">Blog</a>
-            <span class="site-switch" role="group" aria-label="Programming language">
-              <a href="/" aria-current="true" data-label="TypeScript">TypeScript</a>
-              <a href="/" data-label="Blood">Blood</a>
-            </span>
-            <a class="site-github" href="/" aria-label="GitHub"></a>
           </nav>
+          <div class="site-language" style="--site-language: --site-language-test">
+            <button
+              type="button"
+              popovertarget="site-language-test"
+              aria-label="Programming language: TypeScript"
+              data-language="typescript">
+              <span>TypeScript</span>
+            </button>
+            <ul id="site-language-test" popover>
+              <li><a href="/" aria-current="true" data-language="typescript">TypeScript</a></li>
+              <li><a href="/" data-language="blood">Blood</a></li>
+            </ul>
+          </div>
+          <a class="site-github" href="/" aria-label="GitHub"></a>
           <starlight-theme-select><select></select></starlight-theme-select>
         </div>
       </div>

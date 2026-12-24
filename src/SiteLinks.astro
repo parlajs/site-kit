@@ -16,6 +16,10 @@ const { sections, languages, repo } = headerLinks({
   dev: import.meta.env.DEV,
   hostname: url.hostname,
 });
+// The blog is about both, so it names neither.
+const language = languages.find(({ current }) => current);
+// Starlight draws the header twice, once for its mobile menu.
+const id = `site-language-${crypto.randomUUID()}`;
 ---
 
 <nav class="site-links" aria-label="Parla">
@@ -26,14 +30,26 @@ const { sections, languages, repo } = headerLinks({
       </a>
     ))
   }
-  <span class="site-switch" role="group" aria-label="Programming language">
+</nav>
+<div class="site-language" style={`--site-language: --${id}`}>
+  <button
+    type="button"
+    popovertarget={id}
+    aria-label={`Programming language: ${language?.label ?? 'none'}`}
+    data-language={language?.label.toLowerCase()}
+  >
+    <span>{language?.label ?? 'Language'}</span>
+  </button>
+  <ul id={id} popover>
     {
       languages.map(({ label, href, current }) => (
-        <a href={href} aria-current={current ? 'true' : undefined} data-label={label}>
-          {label}
-        </a>
+        <li>
+          <a href={href} aria-current={current ? 'true' : undefined} data-language={label.toLowerCase()}>
+            {label}
+          </a>
+        </li>
       ))
     }
-  </span>
-  <a class="site-github" href={repo} aria-label="GitHub"></a>
-</nav>
+  </ul>
+</div>
+<a class="site-github" href={repo} aria-label="GitHub"></a>
