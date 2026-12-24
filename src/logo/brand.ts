@@ -5,7 +5,7 @@ export function watchBrand(brand: Element): void {
   new IntersectionObserver(
     (entries) => {
       for (const { isIntersecting } of entries) {
-        root.toggleAttribute('data-home-brand', isIntersecting);
+        root.toggleAttribute('data-home-brand-away', !isIntersecting);
       }
     },
     { rootMargin: `-${header}px 0px 0px 0px` },
