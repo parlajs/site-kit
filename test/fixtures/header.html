@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width" />
     <script>
       if (location.search.includes('sidebar')) document.documentElement.dataset.hasSidebar = '';
+      // A home page, whose brand script never runs here.
+      if (location.search.includes('home')) {
+        document.write('<link rel="stylesheet" href="/src/home.css" />');
+        addEventListener('DOMContentLoaded', () => {
+          document.body.insertAdjacentHTML('beforeend', '<div class="home-brand"></div>');
+        });
+      }
     </script>
     <!-- Starlight 0.43's own rules that the kit's header rules work against. -->
     <style>
@@ -58,6 +65,17 @@
           gap: 1rem;
           align-items: center;
         }
+        .site-title {
+          align-items: center;
+          min-width: 0;
+        }
+        .site-title img {
+          height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
+          width: auto;
+          max-width: 100%;
+          object-fit: contain;
+          object-position: 0 50%;
+        }
       }
       @layer starlight.utils {
         .sl-hidden {
@@ -72,12 +90,7 @@
           }
         }
       }
-      /* As wide as Parla's logo and Starlight's search button. */
-      .site-title {
-        display: block;
-        width: 92px;
-        height: 32px;
-      }
+      /* As wide as Starlight's search button. */
       site-search {
         display: block;
         width: 2rem;
@@ -89,7 +102,15 @@
   <body>
     <header class="header">
       <div class="header">
-        <div class="title-wrapper sl-flex"><a class="site-title" href="/">Parla</a></div>
+        <div class="title-wrapper sl-flex">
+          <a class="site-title sl-flex" href="/"
+            ><img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 362 126'%3E%3Crect width='362' height='126'/%3E%3C/svg%3E"
+              alt="Parla"
+              width="362"
+              height="126"
+          /></a>
+        </div>
         <div class="sl-flex"><site-search></site-search></div>
         <div class="sl-hidden md:sl-flex right-group">
           <div class="sl-flex social-icons"><a href="/">GitHub</a></div>

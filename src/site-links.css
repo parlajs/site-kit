@@ -166,3 +166,33 @@
     font-size: 0.875rem;
   }
 }
+
+/* A phone's header shows both languages' logos, so a visitor who came for one finds the other. */
+@media (width < 30rem) {
+  header .site-language button {
+    display: none;
+  }
+
+  header .site-language [popover] {
+    display: flex;
+    gap: 2px;
+    position: static;
+    min-width: 0;
+    margin: 0;
+    padding: 2px;
+    overflow: visible;
+    color: inherit;
+    background: none;
+  }
+
+  /* The label overflows, clipped, so a screen reader still reads it. */
+  header .site-language [popover] a {
+    box-sizing: border-box;
+    width: 1.625rem;
+    gap: 1rem;
+    padding: 0.3125rem;
+    line-height: 1rem;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}

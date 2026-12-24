@@ -74,9 +74,9 @@ describe('the header', () => {
       return {
         shown: links.map((link) => link.textContent.trim()),
         links: links.map((link) => box(link)),
-        language: shown('.site-language button'),
+        language: shown('.site-language'),
         github: shown('.site-github'),
-        title: box(document.querySelector('.site-title')),
+        title: box(document.querySelector('.site-title img')),
         search: box(document.querySelector('site-search')),
         overflow: document.documentElement.scrollWidth > innerWidth,
       };
@@ -104,6 +104,22 @@ describe('the header', () => {
     return measured;
   };
 
+  const logo = async (away: boolean): Promise<boolean> => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 600 } });
+    const base = server.resolvedUrls?.local[0] ?? '';
+    await page.goto(`${base}test/fixtures/header.html?home`);
+    if (away) {
+      await page.evaluate(() => {
+        document.documentElement.toggleAttribute('data-home-brand-away', true);
+      });
+    }
+    const title = page.locator('.site-title');
+    await (away ? title.waitFor({ state: 'visible' }) : title.waitFor({ state: 'hidden' }));
+    const shown = await title.isVisible();
+    await page.close();
+    return shown;
+  };
+
   describe('without a sidebar', () => {
     // No menu holds them there.
     it.each([360, 390, 790])(
@@ -118,9 +134,24 @@ describe('the header', () => {
       },
     );
 
-    it('keeps the whole logo at 360px', async () => {
-      const { title } = await header(360, false);
-      expect(title.right - title.left).toBe(92);
+    // It shrinks to make room for both languages, keeping most of its size at most phones' width.
+    it('keeps the logo near its size at 390px', async () => {
+      const { title } = await header(390, false);
+      expect(title.right - title.left).toBeGreaterThan(72);
+    });
+
+    // A visitor who came for one language finds the other.
+    it.each([360, 390])('shows both languages at %ipx, without a menu', async (width) => {
+      const page = await open(width, false);
+      const shown = await page.evaluate(() =>
+        [...document.querySelectorAll('.site-language :is(button, a)')]
+          .filter((element) => element.checkVisibility())
+          .map(
+            (element) => `${element.textContent.trim()}${element.ariaCurrent ? ' (current)' : ''}`,
+          ),
+      );
+      await page.close();
+      expect(shown).toStrictEqual(['TypeScript (current)', 'Blood']);
     });
 
     // Room goes to the sections; the docs' menus link the repository.
@@ -154,8 +185,19 @@ describe('the header', () => {
     });
   });
 
+  describe('on a home page', () => {
+    // Before its script runs, so it never flashes as the page loads.
+    it('hides the header logo while the home logo shows', async () => {
+      await expect(logo(false)).resolves.toBe(false);
+    });
+
+    it('shows the header logo once the home logo scrolls away', async () => {
+      await expect(logo(true)).resolves.toBe(true);
+    });
+  });
+
   describe('the language menu', () => {
-    it.each([360, 1280])('lists both languages at %ipx, within the page', async (width) => {
+    it.each([480, 1280])('lists both languages at %ipx, within the page', async (width) => {
       const { languages, marked, box } = await menu(width);
       expect(languages).toStrictEqual(['TypeScript', 'Blood']);
       expect(marked).toStrictEqual(['TypeScript']);

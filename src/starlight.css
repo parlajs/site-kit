@@ -132,7 +132,7 @@ h1#_top {
   }
 }
 
-/* A phone has room for the language's logo alone, as the menu names each one. */
+/* Room on a phone for the logo, the sections, both languages and the search. */
 @media (width < 30rem) {
   :root:not([data-has-sidebar]) .header {
     gap: 0.5rem;
@@ -144,18 +144,6 @@ h1#_top {
 
   .site-links a {
     padding-inline: 0.3125rem;
-  }
-
-  /* Its padding meets the links' instead of covering them. */
-  .right-group .site-language button {
-    gap: 0;
-    margin-inline: -0.375rem;
-    padding-inline: 0.375rem;
-  }
-
-  .right-group .site-language button > span,
-  .right-group .site-language button::after {
-    display: none;
   }
 }
 
