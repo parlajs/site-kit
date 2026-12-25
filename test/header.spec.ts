@@ -89,7 +89,9 @@ describe('the header', () => {
       });
     }
     const title = page.locator('.site-title');
-    await (away ? title.waitFor({ state: 'visible' }) : title.waitFor({ state: 'hidden' }));
+    if (away) {
+      await title.waitFor({ state: 'visible' });
+    }
     const shown = await title.isVisible();
     await page.close();
     return shown;
@@ -177,8 +179,8 @@ describe('the header', () => {
   });
 
   describe('on a home page', () => {
-    // Before its script runs, so it never flashes as the page loads.
-    it('hides the header logo while the home logo shows', async () => {
+    // Not waited for: a logo that fades out has flashed.
+    it('hides the header logo before the home logo arrives', async () => {
       await expect(logo(false)).resolves.toBe(false);
     });
 

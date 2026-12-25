@@ -5,12 +5,9 @@
     <meta name="viewport" content="width=device-width" />
     <script>
       if (location.search.includes('sidebar')) document.documentElement.dataset.hasSidebar = '';
-      // A home page, whose brand script never runs here.
+      // A home page as its header is painted: the home's logo has yet to arrive.
       if (location.search.includes('home')) {
-        document.write('<link rel="stylesheet" href="/src/home.css" />');
-        addEventListener('DOMContentLoaded', () => {
-          document.body.insertAdjacentHTML('beforeend', '<div class="home-brand"></div>');
-        });
+        document.write('<meta name="home-brand" /><link rel="stylesheet" href="/src/home.css" />');
       }
     </script>
     <!-- Starlight 0.43's own rules that the kit's header rules work against. -->

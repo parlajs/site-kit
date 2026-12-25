@@ -17,8 +17,8 @@ header .site-title {
     visibility 0.2s;
 }
 
-/* Hidden before any script runs, so it never shows while the page loads. */
-:root:has(.home-brand):not([data-home-brand-away]) header .site-title {
+/* Read from the page's head, as a browser may paint the header before `.home-brand` arrives. */
+:root:has(meta[name='home-brand']):not([data-home-brand-away]) header .site-title {
   visibility: hidden;
   opacity: 0;
 }
