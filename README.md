@@ -14,7 +14,7 @@ depends on it as `github:parlajs/site-kit`.
 | `src/starlight.css`     | Starlight's theme, with both of the above; `customCss`                                                             |
 | `src/FeatureCard.astro` | A Starlight card: icon, title and text                                                                             |
 | `src/home.css`          | The docs' home pages: hero, buttons, steps and the typed call                                                      |
-| `src/HomeBrand.astro`   | The home's logo as a button; the header's hides while it shows                                                     |
+| `src/HomeBrand.astro`   | The home's logo as a button; the page's `head` needs `<meta name="home-brand">`, which hides the header's          |
 | `src/Speaks.astro`      | The hero's bubble, speaking each language; `drop` adds Parla for Blood's                                           |
 | `src/sites.js`          | Each site's address, deployed or in dev, and the header's links                                                    |
 | `src/links.ts`          | rehype plugins: `baseLinks` adds a site's base, `localLinks` opens local sites in dev                              |
