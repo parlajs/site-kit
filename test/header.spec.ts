@@ -21,12 +21,6 @@ interface Header {
   readonly overflow: boolean;
 }
 
-interface Menu {
-  readonly languages: Array<string>;
-  readonly marked: Array<string>;
-  readonly box: Box;
-}
-
 const sections = ['Docs', 'Showcase', 'Blog'];
 
 describe('the header', () => {
@@ -74,9 +68,9 @@ describe('the header', () => {
       return {
         shown: links.map((link) => link.textContent.trim()),
         links: links.map((link) => box(link)),
-        language: shown('.site-language button'),
+        language: shown('.site-language'),
         github: shown('.site-github'),
-        title: box(document.querySelector('.site-title')),
+        title: box(document.querySelector('.site-title img')),
         search: box(document.querySelector('site-search')),
         overflow: document.documentElement.scrollWidth > innerWidth,
       };
@@ -85,23 +79,20 @@ describe('the header', () => {
     return measured;
   };
 
-  const menu = async (width: number): Promise<Menu> => {
-    const page = await open(width, false);
-    await page.click('.site-language button');
-    const measured = await page.evaluate(() => {
-      const list = document.querySelector('.site-language [popover]');
-      const links = [...(list?.querySelectorAll('a') ?? [])].filter((link) =>
-        link.checkVisibility(),
-      );
-      const { left, right, top, bottom } = list?.getBoundingClientRect() ?? new DOMRect();
-      return {
-        languages: links.map((link) => link.textContent.trim()),
-        marked: links.filter((link) => link.ariaCurrent).map((link) => link.textContent.trim()),
-        box: { left, right, top, bottom },
-      };
-    });
+  const logo = async (away: boolean): Promise<boolean> => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 600 } });
+    const base = server.resolvedUrls?.local[0] ?? '';
+    await page.goto(`${base}test/fixtures/header.html?home`);
+    if (away) {
+      await page.evaluate(() => {
+        document.documentElement.toggleAttribute('data-home-brand-away', true);
+      });
+    }
+    const title = page.locator('.site-title');
+    await (away ? title.waitFor({ state: 'visible' }) : title.waitFor({ state: 'hidden' }));
+    const shown = await title.isVisible();
     await page.close();
-    return measured;
+    return shown;
   };
 
   describe('without a sidebar', () => {
@@ -118,9 +109,40 @@ describe('the header', () => {
       },
     );
 
-    it('keeps the whole logo at 360px', async () => {
-      const { title } = await header(360, false);
-      expect(title.right - title.left).toBe(92);
+    // It shrinks to make room for both languages, keeping most of its size at most phones' width.
+    it('keeps the logo near its size at 390px', async () => {
+      const { title } = await header(390, false);
+      expect(title.right - title.left).toBeGreaterThan(72);
+    });
+
+    // A visitor who came for one language finds the other.
+    it.each([360, 390, 1280])(
+      'shows both languages at %ipx, the current one marked',
+      async (width) => {
+        const page = await open(width, false);
+        const shown = await page.evaluate(() =>
+          [...document.querySelectorAll('.header .site-language a')]
+            .filter((element) => element.checkVisibility())
+            .map(
+              (element) =>
+                `${element.textContent.trim()}${element.ariaCurrent ? ' (current)' : ''}`,
+            ),
+        );
+        await page.close();
+        expect(shown).toStrictEqual(['TypeScript (current)', 'Blood']);
+      },
+    );
+
+    // The menu's row is as tall as its theme select.
+    it("keeps the switch its own height in the docs' menu", async () => {
+      const page = await open(390, false);
+      const height = await page.evaluate(
+        () =>
+          document.querySelector('.mobile-preferences .site-language')?.getBoundingClientRect()
+            .height,
+      );
+      await page.close();
+      expect(height).toBe(32);
     });
 
     // Room goes to the sections; the docs' menus link the repository.
@@ -154,19 +176,14 @@ describe('the header', () => {
     });
   });
 
-  describe('the language menu', () => {
-    it.each([360, 1280])('lists both languages at %ipx, within the page', async (width) => {
-      const { languages, marked, box } = await menu(width);
-      expect(languages).toStrictEqual(['TypeScript', 'Blood']);
-      expect(marked).toStrictEqual(['TypeScript']);
-      expect(box.left).toBeGreaterThanOrEqual(0);
-      expect(box.right).toBeLessThanOrEqual(width);
+  describe('on a home page', () => {
+    // Before its script runs, so it never flashes as the page loads.
+    it('hides the header logo while the home logo shows', async () => {
+      await expect(logo(false)).resolves.toBe(false);
     });
 
-    // Without anchors it would sit in the middle of the page.
-    it('opens below its button', async () => {
-      const { box } = await menu(1280);
-      expect(box.top).toBeLessThan(100);
+    it('shows the header logo once the home logo scrolls away', async () => {
+      await expect(logo(true)).resolves.toBe(true);
     });
   });
 });

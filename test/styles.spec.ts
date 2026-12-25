@@ -33,8 +33,8 @@ describe('starlight.css', () => {
   });
 
   const starlight = sets(read('starlight.css'));
-  // A fallback covers the first; each site marks its own section; the component sets the anchor.
-  const optional = new Set(['--feature-card-min', '--site-links-mark', '--site-language']);
+  // A fallback covers the first; each site marks its own section.
+  const optional = new Set(['--feature-card-min', '--site-links-mark']);
 
   it.each(['card.css', 'site-links.css'])('sets every colour %s leaves to the site', (name) => {
     const css = read(name);
