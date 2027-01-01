@@ -19,26 +19,21 @@ const { sections, languages, repo } = headerLinks({
 ---
 
 <nav class="site-links" aria-label="Parla">
-  {
-    sections.map(({ label, href, current }) => (
-      <a href={href} aria-current={current ? 'true' : undefined} data-label={label}>
-        {label}
-      </a>
-    ))
-  }
+  {sections.map(({ label, href, current }) => (
+    <a href={href} aria-current={current ? 'true' : undefined} data-label={label}>
+      {label}
+    </a>
+  ))}
 </nav>
 <span class="site-language" role="group" aria-label="Programming language">
-  {
-    languages.map(({ label, href, current }) => (
-      <a
-        href={href}
-        aria-current={current ? 'true' : undefined}
-        data-language={label.toLowerCase()}
-        title={label}
-      >
-        {label}
-      </a>
-    ))
-  }
+  {languages.map(({ label, href, current }) => (
+    <a
+      href={href}
+      aria-current={current ? 'true' : undefined}
+      data-language={label.toLowerCase()}
+      title={label}>
+      {label}
+    </a>
+  ))}
 </span>
 <a class="site-github" href={repo} aria-label="GitHub"></a>

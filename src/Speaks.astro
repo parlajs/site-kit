@@ -1,7 +1,8 @@
 ---
-import './home.css';
 import { drawWord } from './logo/letters.ts';
 import { SAY, speaks } from './logo/speaks.ts';
+
+import './home.css';
 
 interface Props {
   /** Parla for Blood's drop, in the bubble's corner. */
@@ -38,19 +39,16 @@ const middle = drop ? 167 : 170;
   role="img"
   aria-label="Parla: it speaks many languages">
   <Fragment set:html={`<style>${sayKeyframes}</style>`} />
-  {
-    drop && (
-      <mask id="speaks-gap">
-        <path fill="#fff" d="M0 0H340V124H0Z" />
-        <path stroke="#000" stroke-width="12" d={DROP} />
-      </mask>
-    )
-  }
+  {drop && (
+    <mask id="speaks-gap">
+      <path fill="#fff" d="M0 0H340V124H0Z" />
+      <path stroke="#000" stroke-width="12" d={DROP} />
+    </mask>
+  )}
   <path
     fill="#2563EB"
     mask={drop ? 'url(#speaks-gap)' : undefined}
-    d="M34 7H306A28 28 0 0 1 334 35V75A28 28 0 0 1 306 103H30L12 117A4 4 0 0 1 6 114V35A28 28 0 0 1 34 7Z"
-  ></path>
+    d="M34 7H306A28 28 0 0 1 334 35V75A28 28 0 0 1 306 103H30L12 117A4 4 0 0 1 6 114V35A28 28 0 0 1 34 7Z"></path>
   {drop && <path class="drop" d={DROP} />}
   <g
     transform="translate(0 4)"
@@ -65,26 +63,24 @@ const middle = drop ? 167 : 170;
       d="M293 24A11 11 0 0 1 304 35V41Q304 51 317 51Q304 51 304 61V67A11 11 0 0 1 293 78"></path>
   </g>
   <rect class="dash" x={middle - 18} y="50.5" width="36" height="9" rx="4.5" fill="#38BDF8"></rect>
-  {
-    words.map(({ lang, shout, drawn, delay }) => (
-      <g class="say" style={`animation-delay: ${delay}`}>
-        <g transform={`translate(${middle} 17) scale(0.55)`}>
-          {drawn ? (
-            <g class="home-letters" transform={`translate(${-drawn.width / 2})`}>
-              {drawn.letters.map(({ x, line }) => (
-                <path d={line} transform={`translate(${x})`} />
-              ))}
-            </g>
-          ) : (
-            <text class="home-script" y="82" lang={lang}>
-              {shout}
-            </text>
-          )}
-        </g>
-        <text class="lang" x={middle} y="83">
-          {lang}
-        </text>
+  {words.map(({ lang, shout, drawn, delay }) => (
+    <g class="say" style={`animation-delay: ${delay}`}>
+      <g transform={`translate(${middle} 17) scale(0.55)`}>
+        {drawn ? (
+          <g class="home-letters" transform={`translate(${-drawn.width / 2})`}>
+            {drawn.letters.map(({ x, line }) => (
+              <path d={line} transform={`translate(${x})`} />
+            ))}
+          </g>
+        ) : (
+          <text class="home-script" y="82" lang={lang}>
+            {shout}
+          </text>
+        )}
       </g>
-    ))
-  }
+      <text class="lang" x={middle} y="83">
+        {lang}
+      </text>
+    </g>
+  ))}
 </svg>
